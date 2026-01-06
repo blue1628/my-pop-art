@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pop Art Portfolio | Illustration</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Open+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="mobile-warning"><h1>PLEASE USE DESKTOP!</h1></div>
+
+    <nav class="navbar-pop">
+        <div class="logo">POP! ARTIST</div>
+        <ul class="nav-links">
+            <li><a href="index.html">HOME</a></li>
+            <li><a href="about.html">ABOUT</a></li>
+            <li><a href="illustration.html" class="active">ILLUSTRATION</a></li>
+            <li><a href="product.html">PRODUCT</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <div class="page-header">
+            <h1>ILLUSTRATION GALLERY</h1>
+            <p>A collection of digital dreams.</p>
+        </div>
+
+        <div id="gallery-grid" class="grid-container">
+            <p>Loading artworks...</p>
+        </div>
+    </main>
+
+    <div id="lightbox" class="lightbox-overlay hidden">
+        <div class="lightbox-content">
+            <button id="lightbox-close" class="btn-close">X</button>
+            <img src="" alt="Preview" id="lightbox-img">
+            <div class="lightbox-caption">
+                <h3 id="lightbox-title">Title</h3>
+                <p id="lightbox-desc">Description</p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer-pop">
+        <p>&copy; 2026 POP ARTIST. ALL RIGHTS RESERVED.</p>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

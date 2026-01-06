@@ -1,0 +1,400 @@
+/* --- Variables 定义波普风格变量 --- */
+:root {
+    --pop-red: #FF0000;
+    --pop-yellow: #FFE900;
+    --pop-blue: #0047BB;
+    --ink-black: #000000;
+    --paper-white: #FFFFFF;
+    
+    --border-thick: 3px solid var(--ink-black);
+    --shadow-hard: 4px 4px 0px 0px var(--ink-black);
+    --shadow-hover: 6px 6px 0px 0px var(--ink-black);
+}
+
+/* --- Reset & Base --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Open Sans', sans-serif;
+    background-color: var(--paper-white);
+    /* 本戴点 (Ben-Day Dots) 背景效果 */
+    background-image: radial-gradient(var(--ink-black) 1px, transparent 1px);
+    background-size: 20px 20px;
+    color: var(--ink-black);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+h1, h2, h3 {
+    font-family: 'Bangers', cursive;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--ink-black);
+}
+
+a { text-decoration: none; color: inherit; }
+
+main { flex: 1; }
+
+/* --- Mobile Warning (仅桌面端提示) --- */
+.mobile-warning {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: var(--pop-yellow);
+    z-index: 9999;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+@media (max-width: 1024px) {
+    .mobile-warning { display: flex; }
+    body { overflow: hidden; }
+}
+
+/* --- Components 组件 --- */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.page-header {
+    text-align: center;
+    margin: 40px 0;
+    padding: 20px;
+    background: var(--paper-white);
+    border: var(--border-thick);
+    box-shadow: var(--shadow-hard);
+    display: inline-block;
+}
+
+.btn-pop {
+    display: inline-block;
+    background: var(--pop-yellow);
+    border: var(--border-thick);
+    padding: 10px 25px;
+    font-family: 'Bangers', cursive;
+    font-size: 1.5rem;
+    box-shadow: var(--shadow-hard);
+    transition: all 0.2s;
+    cursor: pointer;
+}
+
+.btn-pop:hover {
+    background: var(--paper-white);
+    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow-hover);
+}
+
+.card-pop {
+    background: var(--paper-white);
+    border: var(--border-thick);
+    box-shadow: var(--shadow-hard);
+    transition: all 0.2s;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+}
+
+.card-pop:hover {
+    transform: translate(-4px, -4px);
+    box-shadow: var(--shadow-hover);
+}
+
+/* --- Navbar --- */
+.navbar-pop {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    background: var(--paper-white);
+    border-bottom: var(--border-thick);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-family: 'Bangers', cursive;
+    font-size: 2.5rem;
+    color: var(--pop-red);
+    text-shadow: 2px 2px 0px var(--ink-black);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    font-family: 'Bangers', cursive;
+    font-size: 1.5rem;
+    padding: 5px 10px;
+    transition: 0.2s;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    background: var(--pop-blue);
+    color: var(--paper-white);
+    box-shadow: 4px 4px 0px var(--ink-black);
+    border: 2px solid var(--ink-black);
+}
+
+/* --- Hero Section --- */
+.hero-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 60vh;
+    padding: 60px 50px;
+    background: var(--paper-white);
+    border-bottom: var(--border-thick);
+    margin-bottom: 40px;
+}
+
+.hero-content h1 {
+    font-size: 5rem;
+    line-height: 1;
+    margin-bottom: 20px;
+}
+
+.highlight-text {
+    color: var(--pop-red);
+    text-shadow: 3px 3px 0 var(--ink-black);
+}
+
+.comic-bubble {
+    background: var(--paper-white);
+    border: var(--border-thick);
+    border-radius: 50%;
+    padding: 40px;
+    font-family: 'Bangers';
+    font-size: 3rem;
+    position: relative;
+    animation: float 3s infinite ease-in-out;
+    box-shadow: var(--shadow-hard);
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+/* --- Featured Grid --- */
+.featured-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    padding: 20px 0;
+}
+
+.featured-card {
+    padding: 40px;
+    text-align: center;
+    text-decoration: none;
+    background: var(--pop-yellow);
+}
+
+.featured-card h3 { font-size: 2rem; }
+
+/* --- Gallery Grid --- */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    padding: 20px 0;
+}
+
+.gallery-img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-bottom: var(--border-thick);
+    filter: grayscale(100%);
+    transition: filter 0.3s;
+}
+
+.card-pop:hover .gallery-img {
+    filter: grayscale(0%);
+}
+
+.card-info {
+    padding: 15px;
+    text-align: center;
+    background: var(--pop-yellow);
+}
+
+/* --- About Layout --- */
+.about-layout {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 40px;
+    padding: 20px 0;
+}
+
+.about-profile {
+    padding: 30px;
+    text-align: center;
+    height: fit-content;
+}
+
+.avatar-img {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    border: var(--border-thick);
+    margin-bottom: 20px;
+    object-fit: cover;
+}
+
+.comic-panel {
+    background: var(--paper-white);
+    border: var(--border-thick);
+    padding: 20px;
+    margin-bottom: 30px;
+    position: relative;
+    box-shadow: var(--shadow-hard);
+}
+
+.year-badge {
+    position: absolute;
+    top: -15px;
+    left: -15px;
+    background: var(--pop-red);
+    color: var(--paper-white);
+    border: var(--border-thick);
+    padding: 5px 15px;
+    font-family: 'Bangers';
+    font-size: 1.2rem;
+    transform: rotate(-5deg);
+    box-shadow: 2px 2px 0 var(--ink-black);
+}
+
+/* --- Lightbox --- */
+.hidden { display: none !important; }
+
+.lightbox-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.lightbox-content {
+    background: var(--paper-white);
+    padding: 10px;
+    border: 5px solid var(--ink-black);
+    max-width: 80%;
+    max-height: 90vh;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+#lightbox-img {
+    max-height: 70vh;
+    max-width: 100%;
+    object-fit: contain;
+    border: var(--border-thick);
+    background: #eee;
+}
+
+.lightbox-caption {
+    background: var(--pop-yellow);
+    padding: 15px;
+    text-align: center;
+    border-top: var(--border-thick);
+    margin-top: 10px;
+}
+
+.btn-close {
+    position: absolute;
+    top: -25px;
+    right: -25px;
+    width: 50px;
+    height: 50px;
+    background: var(--pop-red);
+    color: var(--paper-white);
+    border: var(--border-thick);
+    border-radius: 50%;
+    font-family: 'Bangers';
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: var(--shadow-hard);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* --- Footer --- */
+.footer-pop {
+    background: var(--ink-black);
+    color: var(--paper-white);
+    text-align: center;
+    padding: 40px;
+    margin-top: auto;
+}
+
+/* =========================================
+   新增：首页悬浮图片特效
+   ========================================= */
+
+/* 1. 让右边的区域变成一个“相框”，图片只能在这个框里跑 */
+.hero-image {
+    position: relative; /* 定位基准 */
+    /* 稍微调整一下宽度，给图片腾地方 */
+    min-width: 400px;
+}
+
+/* 2. 所有悬浮图片的共同特点 */
+.float-img {
+    position: absolute; /* 绝对定位：可以随意飞来飞去 */
+    width: 180px; /* 图片大小，觉得大可以改成 150px */
+    height: auto; /* 高度自动 */
+    border: 4px solid #000; /* 粗黑框 */
+    box-shadow: 6px 6px 0px #000; /* 硬阴影 */
+    z-index: 1; /* 层级：放在 WOW 气泡下面 */
+    background: #fff; /* 给图片加个白底，防止透明图漏底 */
+    transition: transform 0.3s; /* 鼠标放上去时的动画 */
+}
+
+/* 3. 左边那张图的位置 */
+.img-left {
+    bottom: -20px; /* 距离底部 -20像素 */
+    left: -40px; /* 距离左边 -40像素 */
+    transform: rotate(-15deg); /* 向左歪 15度 */
+}
+
+/* 4. 右边那张图的位置 */
+.img-right {
+    top: -30px; /* 距离顶部 -30像素 */
+    right: -20px; /* 距离右边 -20像素 */
+    transform: rotate(10deg); /* 向右歪 10度 */
+}
+
+/* 5. 鼠标放上去的特效 */
+.float-img:hover {
+    z-index: 10; /* 浮到最上面 */
+    transform: scale(1.1) rotate(0deg); /* 放大1.1倍，并且摆正 */
+    cursor: pointer;
+}
+
+/* 6. 调整一下 WOW 气泡，别被图片完全挡住了 */
+.comic-bubble {
+    z-index: 5; /* 气泡在中间层 */
+    position: relative;
+}
